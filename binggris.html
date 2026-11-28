@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ASAS DIGITAL KELAS 6 SD - Bahasa Inggris | SDN 014 Karya Tunas Jaya</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- SheetJS (XLSX) untuk Ekspor Excel Asli di Panel Guru -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .allow-select {
+      user-select: text !important;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active {
+      transform: scale(0.985);
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: #ef4444; }
+      50% { border-color: #fca5a5; }
+    }
+    .timer-danger {
+      animation: pulse-border 1s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased" oncontextmenu="return false;">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-800 flex items-center justify-center text-white shadow-md shrink-0">
+          <i data-lucide="languages" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight leading-tight">
+              ASAS DIGITAL KELAS 6 SD
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-100 text-cyan-800">
+              TA 2026/2027
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">SDN 014 Karya Tunas Jaya • Bahasa Inggris</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="network-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Online</span>
+        </div>
+        <button id="btn-open-admin" onclick="openAdminModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition border border-slate-200" title="Panel Admin Guru">
+          <i data-lucide="shield-check" class="w-4 h-4 text-cyan-700"></i>
+          <span>Panel Guru</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-8">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: HALAMAN PEMBUKA (WELCOME SCREEN) -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-welcome" class="space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-cyan-800 via-sky-700 to-blue-800 p-6 sm:p-10 text-white relative overflow-hidden">
+          <div class="relative z-10 max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+              Asesmen Sumatif Akhir Semester 1 (Ganjil)
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+              Mata Pelajaran <br class="hidden sm:inline" />Bahasa Inggris (Grade VI)
+            </h2>
+            <p class="text-cyan-100 text-sm sm:text-base leading-relaxed">
+              Selamat datang di portal resmi ujian berbasis digital <strong>SDN 014 Karya Tunas Jaya</strong> Tahun Pelajaran 2026/2027. Bacalah teks dialog, kalender kegiatan, dan ilustrasi gambar dengan teliti sebelum memilih jawaban.
+            </p>
+          </div>
+          <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+          <div class="absolute right-12 -top-10 w-36 h-36 rounded-full bg-sky-300/10 pointer-events-none"></div>
+        </div>
+
+        <!-- Ringkasan Info Ujian -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+              <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-4 h-4 text-cyan-600"></i> Jumlah Soal
+              </span>
+              <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">35 Soal</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">25 PG • 5 PGK • 5 B/S</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+              <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i> Alokasi Waktu
+              </span>
+              <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">90 Menit</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">Hitung mundur otomatis</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+              <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i> Kurikulum
+              </span>
+              <span class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-2">Merdeka</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">Semester 1 (Unit 1–6)</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+              <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600"></i> Mode Ujian
+              </span>
+              <span class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-2">Terawasi</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">Anti pindah tab / layar</span>
+            </div>
+          </div>
+
+          <!-- Cakupan Materi CP Semester 1 (My Next Words Grade 6: Unit 1 - Unit 6) -->
+          <div class="rounded-2xl bg-cyan-50/70 border border-cyan-200/80 p-5">
+            <h3 class="font-display font-bold text-sm sm:text-base text-cyan-950 flex items-center gap-2 mb-3">
+              <i data-lucide="layers" class="w-5 h-5 text-cyan-700"></i>
+              Cakupan Materi Semester 1 (Kurikulum Merdeka Fase C • My Next Words Grade 6)
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700">
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-cyan-100 text-cyan-800 font-bold text-[11px] mb-1">UNIT 1</span>
+                <p class="font-bold text-slate-900 text-sm">I Studied Last Night</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Aktivitas masa lampau dengan Regular Verbs (<em>studied, watched, played, washed, cooked</em>).
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-bold text-[11px] mb-1">UNIT 2</span>
+                <p class="font-bold text-slate-900 text-sm">We Went to a Museum Last Week</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Irregular Verbs dalam Simple Past Tense (<em>went, saw, ate, drank, bought, read</em>) &amp; Adverb of Time.
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold text-[11px] mb-1">UNIT 3</span>
+                <p class="font-bold text-slate-900 text-sm">I Was in Bali Last Week</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Penggunaan kata kerja bantu masa lampau <strong>was / were</strong> untuk menyatakan tempat dan keadaan.
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[11px] mb-1">UNIT 4</span>
+                <p class="font-bold text-slate-900 text-sm">How Did Cici Feel Yesterday?</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Kosakata perasaan (<em>happy, sad, angry, tired, sleepy, hungry, thirsty</em>) dengan <em>was/were</em>.
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[11px] mb-1">UNIT 5</span>
+                <p class="font-bold text-slate-900 text-sm">What Did You Do Yesterday?</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Kalimat tanya 5W+1H (<em>What, Where, When, Who, How</em>) &amp; <em>Yes/No Questions</em> menggunakan <strong>Did</strong>.
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-cyan-100 shadow-xs">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold text-[11px] mb-1">UNIT 6</span>
+                <p class="font-bold text-slate-900 text-sm">My Friend's Experience</p>
+                <p class="text-slate-600 text-xs mt-1 leading-relaxed">
+                  Membaca dan memahami teks recount pendek tentang pengalaman liburan dan kegiatan teman di akhir pekan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peringatan jika perangkat sudah pernah mengerjakan -->
+          <div id="already-submitted-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-6 h-6 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-sm text-amber-900">
+              <p class="font-bold">Perangkat ini sudah tercatat menyelesaikan ujian!</p>
+              <p class="text-xs mt-1 text-amber-800" id="already-submitted-detail">Setiap siswa hanya diperbolehkan mengerjakan 1 kali. Jika terjadi kendala teknis, silakan hubungi Pengawas/Guru untuk reset melalui Panel Guru.</p>
+            </div>
+          </div>
+
+          <!-- Tombol Lanjut -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+            <p class="text-xs text-slate-500 text-center sm:text-left">
+              Pastikan baterai HP/perangkat mencukupi dan koneksi internet stabil sebelum memulai.
+            </p>
+            <button onclick="goToIdentityForm()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.99] text-white font-display font-bold text-base shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 transition">
+              <span>Isi Identitas Peserta</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: FORM IDENTITAS & PETUNJUK PENGERJAAN -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-identity" class="hidden max-w-2xl mx-auto space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Identitas Peserta Ujian</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lengkapi data diri Anda dengan benar sebelum mulai.</p>
+          </div>
+          <button onclick="showView('view-welcome')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold flex items-center gap-1">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i> Kembali
+          </button>
+        </div>
+
+        <form id="identity-form" onsubmit="handleStartExam(event)" class="space-y-4">
+          <div>
+            <label for="input-nama" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-rose-600">*</span></label>
+            <input type="text" id="input-nama" required placeholder="Contoh: Nabila Azzahra Putri"
+              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-500/15 outline-none text-base font-medium text-slate-900 transition" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-nisn" class="block text-sm font-bold text-slate-700 mb-1.5">NISN / Nomor Peserta <span class="text-rose-600">*</span></label>
+              <input type="text" id="input-nisn" required inputmode="numeric" placeholder="Contoh: 0148899001"
+                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-500/15 outline-none text-base font-medium text-slate-900 transition" />
+            </div>
+
+            <div>
+              <label for="input-kelas" class="block text-sm font-bold text-slate-700 mb-1.5">Kelas <span class="text-rose-600">*</span></label>
+              <select id="input-kelas" required
+                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-500/15 outline-none text-base font-medium text-slate-900 bg-white transition">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VI-A">Kelas VI-A</option>
+                <option value="VI-B">Kelas VI-B</option>
+                <option value="VI-C">Kelas VI-C</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Kotak Petunjuk Pengerjaan -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2.5">
+            <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-cyan-700"></i>
+              Petunjuk Pengerjaan &amp; Tata Tertib Ujian
+            </h3>
+            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-5 leading-relaxed">
+              <li>Berdoalah terlebih dahulu sebelum mulai mengerjakan soal Bahasa Inggris.</li>
+              <li>Terdapat <strong>35 soal</strong> terdiri dari:
+                <ul class="list-circle pl-4 mt-1 space-y-0.5 text-xs text-slate-600">
+                  <li><strong>Nomor 1–25:</strong> Pilihan Ganda (pilih 1 jawaban paling tepat).</li>
+                  <li><strong>Nomor 26–30:</strong> Pilihan Ganda Kompleks (pilih <strong>lebih dari satu</strong> jawaban yang benar).</li>
+                  <li><strong>Nomor 31–35:</strong> Benar atau Salah (tentukan pernyataan Benar atau Salah).</li>
+                </ul>
+              </li>
+              <li>Waktu pengerjaan adalah <strong>90 menit</strong>. Jika waktu habis, jawaban otomatis terkirim.</li>
+              <li class="text-rose-700 font-semibold">Dilarang berpindah tab browser, membuka aplikasi lain, atau meminimalkan layar selama ujian berlangsung (maksimal 3x peringatan sebelum otomatis dikumpulkan).</li>
+            </ul>
+          </div>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-cyan-50/70 border border-cyan-200 cursor-pointer">
+            <input type="checkbox" id="check-ready" required class="w-5 h-5 mt-0.5 rounded text-cyan-700 focus:ring-cyan-500 shrink-0" />
+            <span class="text-xs sm:text-sm font-medium text-slate-800">
+              Saya menyatakan data identitas di atas sudah benar dan siap mengerjakan ASAS 1 Bahasa Inggris dengan jujur tanpa membuka tab/aplikasi lain.
+            </span>
+          </label>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.99] text-white font-display font-extrabold text-base sm:text-lg shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 transition">
+            <i data-lucide="play-circle" class="w-6 h-6"></i>
+            <span>MULAI UJIAN SEKARANG</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: HALAMAN PENGERJAAN UJIAN (EXAM INTERFACE) -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-exam" class="hidden space-y-4">
+      <!-- Top Exam Status Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-800 font-display font-extrabold flex items-center justify-center shrink-0 text-sm" id="exam-avatar">
+              EN
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-sm text-slate-900 truncate" id="exam-student-name">Nama Siswa</p>
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <span id="exam-student-meta">Kelas VI-A • NISN</span>
+                <span id="violation-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px]">
+                  Peringatan Tab: 0/3
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+            <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm sm:text-base border-2 border-slate-800 shadow-xs">
+              <i data-lucide="timer" class="w-4 h-4 text-cyan-400"></i>
+              <span id="timer-display">90:00</span>
+            </div>
+
+            <button onclick="toggleNavDrawer()" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-bold text-xs sm:text-sm border border-cyan-200 transition">
+              <i data-lucide="grid" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Nomor Soal</span>
+              <span id="answered-counter-badge" class="px-1.5 py-0.5 rounded-md bg-cyan-600 text-white text-xs">0/35</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+            <span>Progres Pengerjaan</span>
+            <span id="progress-percent-text">0% (0 dari 35 soal terjawab)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-cyan-600 to-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Question Card + Desktop Question Map -->
+      <div class="grid lg:grid-cols-12 gap-4 items-start">
+        <!-- Kolom Soal -->
+        <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-cyan-600 text-white font-display font-extrabold text-sm sm:text-base" id="q-number-badge">
+                Soal No. 1
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs" id="q-type-badge">
+                Pilihan Ganda
+              </span>
+            </div>
+
+            <button id="btn-flag-question" onclick="toggleFlagCurrent()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition">
+              <i data-lucide="flag" class="w-4 h-4"></i>
+              <span id="flag-btn-text">Tandai Tinjau</span>
+            </button>
+          </div>
+
+          <!-- Kontainer Gambar SVG Ilustrasi (Jika soal bergambar) -->
+          <div id="q-image-container" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col items-center justify-center">
+            <div id="q-svg-slot" class="w-full max-w-lg"></div>
+            <p id="q-image-caption" class="text-xs text-slate-500 font-medium mt-2 text-center italic"></p>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="space-y-2.5">
+            <p id="q-instruction-hint" class="hidden text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg inline-block">
+              *Pilih lebih dari satu jawaban yang benar (centang semua pernyataan yang tepat).
+            </p>
+            <div id="q-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed">
+              Memuat soal...
+            </div>
+          </div>
+
+          <!-- Area Pilihan Jawaban -->
+          <div id="q-options-container" class="space-y-3"></div>
+
+          <!-- Navigasi Bawah Soal -->
+          <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="flex-1 sm:flex-none px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button id="btn-next" onclick="nextQuestion()" class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-700/20 transition">
+              <span>Berikutnya</span>
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+
+            <button id="btn-finish-exam" onclick="openConfirmFinishModal()" class="hidden flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span>Selesai &amp; Kirim</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor Soal (Desktop Sidebar) -->
+        <aside class="hidden lg:block lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sticky top-20 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-slate-900">Navigasi Nomor Soal</h3>
+            <span class="text-xs font-semibold text-slate-500">35 Soal</span>
+          </div>
+
+          <div id="desktop-nav-grid" class="grid grid-cols-5 gap-2"></div>
+
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-emerald-600 inline-block"></span> Sudah dijawab
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-amber-400 inline-block"></span> Ditandai tinjau
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-slate-100 border border-slate-300 inline-block"></span> Belum dijawab
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md ring-2 ring-blue-600 bg-white inline-block"></span> Sedang dibuka
+            </div>
+          </div>
+
+          <button onclick="openConfirmFinishModal()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Akhiri &amp; Kumpulkan Ujian</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 4: HALAMAN PENYELESAIAN UJIAN (COMPLETION SCREEN) -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-complete" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-7 text-center text-white space-y-2">
+          <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="check-circle" class="w-10 h-10 text-white"></i>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Ujian Telah Selesai!</h2>
+          <p class="text-emerald-100 text-sm">Terima kasih telah mengerjakan ASAS 1 Bahasa Inggris dengan jujur.</p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div id="sync-status-box" class="rounded-2xl p-4 border flex items-center justify-between gap-3 bg-cyan-50 border-cyan-200 text-cyan-900">
+            <div class="flex items-center gap-3">
+              <i data-lucide="cloud-upload" class="w-6 h-6 text-cyan-700 shrink-0" id="sync-status-icon"></i>
+              <div>
+                <p class="font-bold text-sm" id="sync-status-title">Mengirim hasil ke Google Drive Guru...</p>
+                <p class="text-xs text-cyan-700 mt-0.5" id="sync-status-desc">Data tersimpan aman di perangkat Anda.</p>
+              </div>
+            </div>
+            <button id="btn-retry-sync" onclick="retrySyncPending()" class="hidden px-3 py-1.5 rounded-xl bg-cyan-700 text-white text-xs font-bold shrink-0">
+              Kirim Ulang
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3 text-sm">
+            <h3 class="font-display font-bold text-slate-900 border-b border-slate-200 pb-2">Bukti Penyelesaian Peserta</h3>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Nama Peserta</span>
+              <span class="font-bold text-slate-900" id="res-nama">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">NISN / No. Peserta</span>
+              <span class="font-bold text-slate-900" id="res-nisn">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Kelas</span>
+              <span class="font-bold text-slate-900" id="res-kelas">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Mata Pelajaran</span>
+              <span class="font-bold text-slate-900">Bahasa Inggris</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Soal Terjawab</span>
+              <span class="font-bold text-slate-900" id="res-answered-count">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Waktu Penyelesaian</span>
+              <span class="font-bold text-slate-900" id="res-duration">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Catatan Fokus Layar</span>
+              <span class="font-bold text-slate-900" id="res-violations">-</span>
+            </div>
+          </div>
+
+          <div id="student-score-reveal-box" class="hidden rounded-2xl bg-cyan-50 border border-cyan-200 p-5 text-center space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-800">Nilai Akhir Asesmen</p>
+            <p class="font-display text-4xl font-extrabold text-cyan-950" id="res-score-value">0</p>
+            <p class="text-xs text-cyan-800" id="res-score-breakdown">Benar: 0 | Salah: 0 | Kosong: 0</p>
+          </div>
+
+          <div id="student-score-hidden-note" class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <span>Sesuai ketentuan sekolah, nilai akhir dan kunci jawaban dikunci dan hanya dapat dilihat oleh Guru/Wali Kelas melalui Panel Guru.</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button onclick="showView('view-welcome')" class="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+              Kembali ke Halaman Depan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE DRAWER: NAVIGASI NOMOR SOAL -->
+  <!-- ===================================================================== -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="toggleNavDrawer()"></div>
+    <div class="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl p-5 max-h-[82vh] flex flex-col space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900">Daftar Nomor Soal</h3>
+          <p class="text-xs text-slate-500">Ketuk nomor untuk melompat ke soal</p>
+        </div>
+        <button onclick="toggleNavDrawer()" class="p-2 rounded-xl bg-slate-100 text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="mobile-nav-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2.5 overflow-y-auto py-1"></div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-2 border-t border-slate-100">
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-600"></span> Sudah dijawab</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400"></span> Ditandai tinjau</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300"></span> Belum dijawab</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded ring-2 ring-blue-600"></span> Aktif</div>
+      </div>
+
+      <button onclick="toggleNavDrawer(); openConfirmFinishModal();" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white font-bold text-sm">
+        Selesai &amp; Kumpulkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: KONFIRMASI SELESAI UJIAN -->
+  <!-- ===================================================================== -->
+  <div id="modal-confirm-finish" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeModal('modal-confirm-finish')"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+        <i data-lucide="help-circle" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h3 class="font-display font-extrabold text-xl text-slate-900">Akhiri Ujian Sekarang?</h3>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed" id="confirm-finish-summary">
+          Pastikan seluruh jawaban telah diperiksa. Setelah dikirim, Anda tidak dapat mengubah jawaban kembali.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal('modal-confirm-finish')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">
+          Periksa Lagi
+        </button>
+        <button onclick="submitExam('manual')" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+          Ya, Kirim Hasil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PERINGATAN ANTI-CHEATING (PINDAH TAB) -->
+  <!-- ===================================================================== -->
+  <div id="modal-tab-warning" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-rose-950/80 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-rose-500 text-center">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+        <i data-lucide="alert-octagon" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-display font-extrabold text-xl text-rose-700">PERINGATAN KEAMANAN UJIAN!</h3>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Anda terdeteksi meninggalkan halaman ujian atau membuka tab/aplikasi lain!
+      </p>
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800" id="tab-warning-count-text">
+        Pelanggaran ke-1 dari maksimal 3 kali.
+      </div>
+      <button onclick="closeModal('modal-tab-warning')" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+        Saya Mengerti &amp; Kembali Mengerjakan
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PANEL ADMIN GURU -->
+  <!-- ===================================================================== -->
+  <div id="modal-admin" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-xs" onclick="closeModal('modal-admin')"></div>
+
+    <!-- Login PIN Guru -->
+    <div id="admin-login-box" class="relative bg-white rounded-3xl max-w-sm w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Akses Panel Guru</h3>
+            <p class="text-xs text-slate-500">SDN 014 Karya Tunas Jaya</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-admin')" class="p-2 rounded-xl bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan PIN Guru / Pengawas</label>
+          <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="10" required placeholder="Default PIN: 123456"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-cyan-600 outline-none text-center font-mono text-lg tracking-widest" />
+          <p id="admin-pin-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5">PIN salah! Gunakan PIN aktif Anda.</p>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm">
+          Buka Dashboard Guru
+        </button>
+      </form>
+    </div>
+
+    <!-- Dashboard Admin Guru -->
+    <div id="admin-dashboard-box" class="hidden relative bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <i data-lucide="shield-check" class="w-6 h-6 text-cyan-400"></i>
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg">Panel Guru &amp; Rekapitulasi ASAS 1</h3>
+            <p class="text-xs text-slate-400">Bahasa Inggris Kelas VI • SDN 014 Karya Tunas Jaya</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-admin')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-1 overflow-x-auto shrink-0">
+        <button onclick="switchAdminTab('rekap')" id="tab-btn-rekap" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-cyan-700 border-t border-x border-slate-200 whitespace-nowrap">
+          📊 Rekap Nilai &amp; Excel
+        </button>
+        <button onclick="switchAdminTab('soal')" id="tab-btn-soal" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          📝 35 Soal &amp; Kunci Jawaban
+        </button>
+        <button onclick="switchAdminTab('gdrive')" id="tab-btn-gdrive" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          ☁️ Integrasi Google Drive &amp; Panduan
+        </button>
+        <button onclick="switchAdminTab('pengaturan')" id="tab-btn-pengaturan" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          ⚙️ Pengaturan &amp; Reset
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6 allow-select">
+        <!-- TAB 1: REKAP NILAI & EXCEL -->
+        <div id="admin-tab-rekap" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-display font-bold text-base text-slate-900">Daftar Hasil Ujian Peserta</h4>
+              <p class="text-xs text-slate-500">Data tersimpan lokal di browser ini &amp; otomatis terkirim jika URL Google Script aktif.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="runSimulationStudent()" class="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-bold text-xs flex items-center gap-1.5">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Jalankan Simulasi Siswa
+              </button>
+              <button onclick="retrySyncPending(false)" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Ulang
+              </button>
+              <button onclick="exportToExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Ekspor Excel (.xlsx)
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Statistik Kelas -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="admin-stats-cards">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-[11px] font-semibold text-slate-500">Total Peserta</p>
+              <p class="font-display text-xl font-extrabold text-slate-900 mt-0.5" id="stat-total-students">0</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-cyan-50/70 border border-cyan-200">
+              <p class="text-[11px] font-semibold text-cyan-700">Rata-Rata Nilai</p>
+              <p class="font-display text-xl font-extrabold text-cyan-900 mt-0.5" id="stat-avg-score">0</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <p class="text-[11px] font-semibold text-emerald-700">Nilai Tertinggi</p>
+              <p class="font-display text-xl font-extrabold text-emerald-900 mt-0.5" id="stat-max-score">0</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <p class="text-[11px] font-semibold text-rose-700">Nilai Terendah</p>
+              <p class="font-display text-xl font-extrabold text-rose-900 mt-0.5" id="stat-min-score">0</p>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="p-3 font-bold">No</th>
+                  <th class="p-3 font-bold">Waktu Selesai</th>
+                  <th class="p-3 font-bold">Nama Siswa</th>
+                  <th class="p-3 font-bold">NISN</th>
+                  <th class="p-3 font-bold">Kelas</th>
+                  <th class="p-3 font-bold text-center">B / S / K</th>
+                  <th class="p-3 font-bold text-center">Skor (40)</th>
+                  <th class="p-3 font-bold text-center">Nilai (100)</th>
+                  <th class="p-3 font-bold text-center">Tab</th>
+                  <th class="p-3 font-bold text-center">Status Sync</th>
+                </tr>
+              </thead>
+              <tbody id="admin-rekap-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: BANK 35 SOAL & KUNCI JAWABAN -->
+        <div id="admin-tab-soal" class="hidden space-y-5">
+          <div class="rounded-2xl bg-cyan-50 border border-cyan-200 p-4 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-display font-bold text-cyan-950">Pedoman Penskoran &amp; Rumus Nilai Akhir</h4>
+            <ul class="list-disc pl-5 text-slate-700 space-y-1">
+              <li><strong>Pilihan Ganda (No. 1–25):</strong> Benar = <strong>1 poin</strong>, Salah/Kosong = 0 poin. (Maksimal 25 poin)</li>
+              <li><strong>Pilihan Ganda Kompleks (No. 26–30):</strong> Tepat seluruh pilihan benar = <strong>2 poin</strong>, Sebagian/Salah = 0 poin. (Maksimal 10 poin)</li>
+              <li><strong>Benar / Salah (No. 31–35):</strong> Benar = <strong>1 poin</strong>, Salah/Kosong = 0 poin. (Maksimal 5 poin)</li>
+              <li><strong>Total Skor Maksimal = 40 Poin.</strong> Rumus Nilai Akhir: <code class="bg-white px-2 py-0.5 rounded border font-bold text-cyan-800">Nilai = Math.round((Skor Perolehan / 40) × 100)</code></li>
+              <li><strong>Komposisi Kesulitan:</strong> 11 Mudah (31%), 17 Sedang (49%), 7 Sulit/HOTS (20%).</li>
+            </ul>
+          </div>
+
+          <div id="admin-questions-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: INTEGRASI GOOGLE APPS SCRIPT & PANDUAN -->
+        <div id="admin-tab-gdrive" class="hidden space-y-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+            <h4 class="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+              <i data-lucide="link" class="w-5 h-5 text-cyan-700"></i>
+              1. URL Google Apps Script Web App
+            </h4>
+            <p class="text-xs text-slate-600">
+              Status koneksi saat ini: <span id="gas-connection-status-badge" class="font-bold text-amber-700">Belum terhubung (Mode Lokal)</span>.
+              Untuk penggunaan lintas HP siswa, tempelkan URL Web App (<code class="bg-white px-1 py-0.5 rounded border">/exec</code>) ke dalam variabel <code class="bg-white px-1 py-0.5 rounded border font-bold text-cyan-700">const GOOGLE_SCRIPT_URL = "";</code> di bagian atas kode JavaScript file HTML sebelum diunggah ke GitHub Pages / Netlify, atau simpan sementara di perangkat ini:
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="input-gas-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono bg-white" />
+              <button onclick="saveGasUrl()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs sm:text-sm shrink-0">
+                Simpan URL
+              </button>
+            </div>
+            <p id="gas-url-status" class="text-xs font-semibold text-emerald-700 hidden">URL berhasil disimpan!</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+            <h4 class="font-display font-bold text-base text-slate-900">2. Template Header Kolom Google Sheets &amp; Langkah Pemasangan</h4>
+            <p class="text-xs text-slate-600">Script di bawah otomatis membuat tab sheet bernama <strong>Rekap_ASAS1_BahasaInggris_Kelas6</strong> dengan 13 kolom header berikut:</p>
+            <div class="p-2.5 rounded-xl bg-slate-100 font-mono text-[11px] overflow-x-auto text-slate-800">
+              Timestamp Server | Waktu Selesai Siswa | Nama Lengkap | NISN | Kelas | Jumlah Benar | Jumlah Salah | Tidak Dijawab | Skor (Maks 40) | Nilai Akhir (0-100) | Durasi Pengerjaan | Pelanggaran Pindah Tab | Rincian Jawaban Siswa
+            </div>
+            <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <li>Buka <strong>Google Drive</strong> → klik <strong>+ Baru</strong> → <strong>Google Sheets</strong>. Beri nama file: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">Rekap_ASAS1_BahasaInggris_Kelas6_2026</code>.</li>
+              <li>Klik menu <strong>Ekstensi (Extensions)</strong> → pilih <strong>Apps Script</strong>.</li>
+              <li>Hapus kode bawaan, lalu tempelkan kode lengkap di bawah ini dan klik <strong>Simpan (Ctrl+S)</strong>.</li>
+              <li>Klik tombol biru <strong>Terapkan (Deploy)</strong> → <strong>Deployment baru (New deployment)</strong> → pilih jenis <strong>Aplikasi web (Web app)</strong>.</li>
+              <li>Atur <strong>Jalankan sebagai (Execute as): Saya (Me)</strong> dan <strong>Yang memiliki akses (Who has access): Siapa saja (Anyone)</strong>.</li>
+              <li>Klik <strong>Terapkan (Deploy)</strong>, berikan izin akses, lalu salin <strong>URL Aplikasi Web (/exec)</strong>.</li>
+              <li>Buka file HTML ini, cari baris <code class="bg-slate-100 px-1 rounded">const GOOGLE_SCRIPT_URL = "";</code> lalu tempelkan URL tersebut di dalam tanda kutip sebelum di-hosting ke GitHub Pages / Netlify.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-sm text-slate-900">3. Kode Google Apps Script Lengkap (Code.gs)</h4>
+              <button onclick="copyGasCode()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="copy-gas-btn-text">Salin Kode Apps Script</span>
+              </button>
+            </div>
+            <pre id="gas-code-block" class="p-4 rounded-2xl bg-slate-900 text-cyan-300 text-xs font-mono overflow-x-auto leading-relaxed">function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000); // Mencegah data tertimpa saat siswa mengirim bersamaan
+
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Rekap_ASAS1_BahasaInggris_Kelas6");
+    
+    // Buat sheet &amp; header otomatis jika belum ada
+    if (!sheet) {
+      sheet = ss.insertSheet("Rekap_ASAS1_BahasaInggris_Kelas6");
+      var headers = [
+        "Timestamp Server", "Waktu Selesai Siswa", "Nama Lengkap", "NISN",
+        "Kelas", "Jumlah Benar", "Jumlah Salah", "Tidak Dijawab",
+        "Skor (Maks 40)", "Nilai Akhir (0-100)", "Durasi Pengerjaan",
+        "Pelanggaran Pindah Tab", "Rincian Jawaban Siswa"
+      ];
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#155e75").setFontColor("#ffffff");
+      sheet.setFrozenRows(1);
+    }
+
+    var data = JSON.parse(e.postData.contents);
+    
+    // Cegah pengiriman ganda berdasarkan NISN
+    var existingData = sheet.getDataRange().getValues();
+    for (var i = 1; i &lt; existingData.length; i++) {
+      if (String(existingData[i][3]).trim() === String(data.nisn).trim()) {
+        return ContentService.createTextOutput(JSON.stringify({
+          status: "duplicate",
+          message: "Data NISN sudah tercatat sebelumnya."
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    sheet.appendRow([
+      new Date(),
+      data.submittedAt,
+      data.nama,
+      "'" + data.nisn,
+      data.kelas,
+      data.benar,
+      data.salah,
+      data.kosong,
+      data.skor,
+      data.nilai,
+      data.durasi,
+      data.violations,
+      JSON.stringify(data.answers)
+    ]);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      message: "Hasil ujian Bahasa Inggris berhasil disimpan."
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+          </div>
+        </div>
+
+        <!-- TAB 4: PENGATURAN & RESET -->
+        <div id="admin-tab-pengaturan" class="hidden space-y-5">
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-4">
+            <h4 class="font-display font-bold text-base text-slate-900">Pengaturan Keamanan &amp; Reset Perangkat</h4>
+
+            <!-- Ubah PIN Guru -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div>
+                <p class="font-bold text-sm text-slate-900">Ubah PIN Panel Guru</p>
+                <p class="text-xs text-slate-500">PIN default saat ini: <code class="bg-white px-1.5 py-0.5 rounded border font-bold">123456</code>. Anda dapat menggantinya untuk keamanan perangkat ini.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="input-new-pin" inputmode="numeric" maxlength="10" placeholder="Masukkan PIN baru (min. 4 angka)"
+                  class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono bg-white" />
+                <button onclick="changeAdminPin()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shrink-0">
+                  Simpan PIN Baru
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div>
+                <p class="font-bold text-sm text-slate-900">Tampilkan Nilai Akhir ke Siswa Setelah Selesai</p>
+                <p class="text-xs text-slate-500">Default: Nonaktif (Sesuai aturan bahwa nilai hanya dilihat guru).</p>
+              </div>
+              <input type="checkbox" id="toggle-show-score-student" onchange="toggleStudentScoreSetting()" class="w-5 h-5 rounded text-cyan-700" />
+            </label>
+
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+              <div>
+                <p class="font-bold text-sm text-amber-900">Reset Status Ujian pada Perangkat Ini</p>
+                <p class="text-xs text-amber-800 mt-0.5">Gunakan tombol ini jika perangkat/HP dipakai bergantian oleh siswa lain (shift ujian) atau mengulang uji coba.</p>
+              </div>
+              <button onclick="resetDeviceExamLock()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">
+                Reset Kunci Ujian Perangkat Ini
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-3">
+              <div>
+                <p class="font-bold text-sm text-rose-900">Hapus Semua Data Rekap Lokal</p>
+                <p class="text-xs text-rose-800 mt-0.5">Menghapus seluruh riwayat nilai siswa yang tersimpan di browser perangkat ini.</p>
+              </div>
+              <button onclick="clearAllLocalResults()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+                Hapus Semua Rekap Lokal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: KONFIGURASI, 5 SVG ASSETS, 35 SOAL, EXAM ENGINE -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI URL GOOGLE APPS SCRIPT WEB APP
+     * Tempelkan URL Web App (/exec) Anda di dalam tanda kutip di bawah ini
+     * sebelum file diunggah ke GitHub Pages / Netlify agar seluruh HP siswa
+     * otomatis mengirim hasil ujian ke Google Sheets Anda.
+     * =========================================================================
+     */
+    const GOOGLE_SCRIPT_URL = "";
+
+    /**
+     * 1. ASET GAMBAR SVG KONTEKSTUAL BAHASA INGGRIS (5 SOAL BERGAMBAR)
+     * - No. 3 (PG): Boy studying English at desk last night with wall clock showing 08:00 PM (Unit 1)
+     * - No. 11 (PG): Students visiting a museum with dinosaur skeleton & historical painting (Unit 2)
+     * - No. 19 (PG): Bali beach & temple vacation scene with surfboard & palm trees (Unit 3)
+     * - No. 27 (PGK): Grid of 4 facial expressions showing feelings yesterday (happy, sad, sleepy, hungry) (Unit 4)
+     * - No. 33 (B/S): Weekend calendar & daily activity schedule (Saturday & Sunday) (Unit 5 & 6)
+     */
+    const SVG_ASSETS = {
+      // SVG 1 (No. 3 - PG): Boy studying at desk last night at 8:00 PM
+      studying_last_night: `
+        <svg viewBox="0 0 420 210" class="w-full h-auto rounded-xl bg-indigo-950 border-2 border-indigo-800 shadow-xs">
+          <text x="210" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="#e0f2fe">MADE'S ACTIVITY LAST NIGHT</text>
+
+          <!-- Window with Moon & Stars (Nighttime) -->
+          <rect x="32" y="38" width="90" height="75" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+          <circle cx="62" cy="64" r="13" fill="#fde047"/>
+          <circle cx="68" cy="60" r="11" fill="#0f172a"/>
+          <circle cx="96" cy="56" r="2" fill="#ffffff"/>
+          <circle cx="105" cy="78" r="2" fill="#ffffff"/>
+          <text x="77" y="104" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#93c5fd">Last Night (Night)</text>
+
+          <!-- Wall Clock showing 08:00 PM -->
+          <circle cx="182" cy="72" r="28" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+          <line x1="182" y1="72" x2="182" y2="51" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="182" y1="72" x2="167" y2="80" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="182" cy="72" r="3" fill="#0f172a"/>
+          <text x="182" y="114" font-size="9" font-weight="bold" text-anchor="middle" fill="#fde047">08:00 PM</text>
+
+          <!-- Study Desk, Lamp & Open English Book -->
+          <rect x="225" y="138" width="168" height="14" rx="4" fill="#d97706"/>
+          <rect x="240" y="152" width="12" height="42" fill="#92400e"/>
+          <rect x="366" y="152" width="12" height="42" fill="#92400e"/>
+
+          <!-- Boy Character (Made) -->
+          <circle cx="305" cy="82" r="20" fill="#fed7aa"/>
+          <path d="M 285 78 Q 305 54 325 78 Z" fill="#1e293b"/>
+          <circle cx="299" cy="81" r="2" fill="#0f172a"/>
+          <circle cx="311" cy="81" r="2" fill="#0f172a"/>
+          <path d="M 300 90 Q 305 94 310 90" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          <rect x="283" y="104" width="44" height="34" rx="10" fill="#0284c7"/>
+
+          <!-- Open Book & Study Lamp -->
+          <polygon points="274,138 304,128 334,138 304,138" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+          <text x="304" y="123" font-size="8" font-weight="bold" text-anchor="middle" fill="#38bdf8">ENGLISH BOOK</text>
+          <path d="M 366 138 L 366 105 L 350 96" fill="none" stroke="#94a3b8" stroke-width="3"/>
+          <polygon points="342,96 358,90 354,104" fill="#facc15"/>
+        </svg>
+      `,
+
+      // SVG 2 (No. 11 - PG): Museum Visit with Dinosaur Skeleton & Painting
+      museum_visit: `
+        <svg viewBox="0 0 420 210" class="w-full h-auto rounded-xl bg-amber-50 border-2 border-amber-300 shadow-xs">
+          <rect x="0" y="0" width="420" height="32" fill="#78350f"/>
+          <text x="210" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="#fef3c7">NATIONAL HISTORY MUSEUM - LAST WEEK</text>
+
+          <!-- Display Frame 1: Ancient Painting -->
+          <rect x="28" y="48" width="110" height="82" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+          <polygon points="42,116 74,74 102,116" fill="#d97706"/>
+          <polygon points="78,116 104,84 126,116" fill="#f59e0b"/>
+          <circle cx="110" cy="66" r="8" fill="#ef4444"/>
+          <text x="83" y="143" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#78350f">Old Painting</text>
+
+          <!-- Display Pedestal 2: Dinosaur Skeleton -->
+          <rect x="165" y="125" width="145" height="22" rx="4" fill="#92400e"/>
+          <text x="237" y="139" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#ffffff">DINOSAUR FOSSIL</text>
+          <!-- Stylized Skeleton -->
+          <ellipse cx="235" cy="94" rx="28" ry="14" fill="none" stroke="#475569" stroke-width="3"/>
+          <line x1="218" y1="82" x2="218" y2="106" stroke="#475569" stroke-width="2.5"/>
+          <line x1="230" y1="80" x2="230" y2="108" stroke="#475569" stroke-width="2.5"/>
+          <line x1="242" y1="80" x2="242" y2="108" stroke="#475569" stroke-width="2.5"/>
+          <line x1="254" y1="82" x2="254" y2="106" stroke="#475569" stroke-width="2.5"/>
+          <!-- Neck & Skull -->
+          <path d="M 262 90 L 284 64" stroke="#475569" stroke-width="3.5"/>
+          <rect x="280" y="54" width="22" height="13" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          <!-- Tail & Legs -->
+          <path d="M 207 94 L 176 84" stroke="#475569" stroke-width="3"/>
+          <line x1="222" y1="108" x2="218" y2="125" stroke="#475569" stroke-width="3"/>
+          <line x1="248" y1="108" x2="252" y2="125" stroke="#475569" stroke-width="3"/>
+
+          <!-- Students Observing (Cici & Aisyah) -->
+          <circle cx="352" cy="112" r="13" fill="#fed7aa"/>
+          <rect x="339" y="126" width="26" height="36" rx="8" fill="#0284c7"/>
+          <circle cx="384" cy="116" r="12" fill="#fed7aa"/>
+          <rect x="372" y="129" width="24" height="33" rx="8" fill="#ec4899"/>
+
+          <rect x="24" y="172" width="372" height="24" rx="6" fill="#fef3c7"/>
+          <text x="210" y="188" font-size="9" font-weight="bold" text-anchor="middle" fill="#78350f">Cici and Aisyah went to the museum and saw many historical objects</text>
+        </svg>
+      `,
+
+      // SVG 3 (No. 19 - PG): Bali Beach & Temple Holiday Scene
+      bali_holiday: `
+        <svg viewBox="0 0 420 210" class="w-full h-auto rounded-xl bg-sky-100 border-2 border-sky-300 shadow-xs">
+          <!-- Sky & Sun -->
+          <circle cx="356" cy="48" r="22" fill="#facc15"/>
+          <text x="150" y="25" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0369a1">BALI ISLAND - LAST HOLIDAY</text>
+
+          <!-- Ocean & Sand -->
+          <rect x="0" y="112" width="420" height="44" fill="#0284c7"/>
+          <path d="M 0 152 Q 110 142 220 152 T 420 152 L 420 210 L 0 210 Z" fill="#fde68a"/>
+
+          <!-- Balinese Split Gate (Candi Bentar) -->
+          <polygon points="56,154 78,154 78,76 66,76" fill="#475569"/>
+          <polygon points="94,154 116,154 106,76 94,76" fill="#475569"/>
+          <text x="86" y="172" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#334155">Balinese Gate</text>
+
+          <!-- Palm Tree -->
+          <path d="M 278 158 Q 272 112 286 76" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 286 76 Q 254 64 244 82" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 286 76 Q 318 62 328 82" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 286 76 Q 266 50 256 62" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 286 76 Q 308 50 318 62" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Family on the Beach -->
+          <circle cx="174" cy="134" r="10" fill="#fed7aa"/>
+          <rect x="164" y="145" width="20" height="28" rx="6" fill="#ef4444"/>
+          <circle cx="206" cy="138" r="9" fill="#fed7aa"/>
+          <rect x="197" y="148" width="18" height="25" rx="6" fill="#10b981"/>
+
+          <rect x="45" y="182" width="330" height="20" rx="6" fill="#ffffff" opacity="0.9"/>
+          <text x="210" y="195" font-size="9" font-weight="bold" text-anchor="middle" fill="#0f172a">Joshua and his family were in Bali last week</text>
+        </svg>
+      `,
+
+      // SVG 4 (No. 27 - PG Kompleks): Feelings Yesterday (Happy, Sad, Sleepy, Hungry)
+      feelings_yesterday: `
+        <svg viewBox="0 0 420 205" class="w-full h-auto rounded-xl bg-white border-2 border-slate-300 shadow-xs">
+          <text x="210" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">STUDENTS' FEELINGS YESTERDAY</text>
+
+          <!-- Card 1: Cici (Happy) -->
+          <rect x="18" y="34" width="90" height="152" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+          <circle cx="63" cy="84" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="55" cy="78" r="2.5" fill="#0f172a"/>
+          <circle cx="71" cy="78" r="2.5" fill="#0f172a"/>
+          <path d="M 52 88 Q 63 101 74 88" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="63" y="128" font-size="10" font-weight="bold" text-anchor="middle" fill="#065f46">1. CICI</text>
+          <text x="63" y="143" font-size="9" font-weight="bold" text-anchor="middle" fill="#059669">HAPPY</text>
+          <text x="63" y="160" font-size="7.5" text-anchor="middle" fill="#475569">Got a new bicycle</text>
+
+          <!-- Card 2: Ujang (Sad) -->
+          <rect x="116" y="34" width="90" height="152" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <circle cx="161" cy="84" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="153" cy="78" r="2.5" fill="#0f172a"/>
+          <circle cx="169" cy="78" r="2.5" fill="#0f172a"/>
+          <path d="M 152 96 Q 161 85 170 96" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="149" cy="86" rx="2.5" ry="4" fill="#0284c7"/>
+          <text x="161" y="128" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e3a8a">2. UJANG</text>
+          <text x="161" y="143" font-size="9" font-weight="bold" text-anchor="middle" fill="#2563eb">SAD</text>
+          <text x="161" y="160" font-size="7.5" text-anchor="middle" fill="#475569">Lost his favorite pen</text>
+
+          <!-- Card 3: Made (Sleepy) -->
+          <rect x="214" y="34" width="90" height="152" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+          <circle cx="259" cy="84" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <line x1="248" y1="79" x2="255" y2="79" stroke="#0f172a" stroke-width="2"/>
+          <line x1="263" y1="79" x2="270" y2="79" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="259" cy="91" r="4.5" fill="#7c3aed"/>
+          <text x="279" y="62" font-size="8.5" font-weight="bold" fill="#7c3aed">Zzz</text>
+          <text x="259" y="128" font-size="10" font-weight="bold" text-anchor="middle" fill="#581c87">3. MADE</text>
+          <text x="259" y="143" font-size="9" font-weight="bold" text-anchor="middle" fill="#7c3aed">SLEEPY</text>
+          <text x="259" y="160" font-size="7.5" text-anchor="middle" fill="#475569">Slept late at night</text>
+
+          <!-- Card 4: Lili (Hungry) -->
+          <rect x="312" y="34" width="90" height="152" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+          <circle cx="357" cy="84" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="349" cy="78" r="2.5" fill="#0f172a"/>
+          <circle cx="365" cy="78" r="2.5" fill="#0f172a"/>
+          <path d="M 350 92 Q 357 88 364 92" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <text x="357" y="128" font-size="10" font-weight="bold" text-anchor="middle" fill="#78350f">4. LILI</text>
+          <text x="357" y="143" font-size="9" font-weight="bold" text-anchor="middle" fill="#d97706">HUNGRY</text>
+          <text x="357" y="160" font-size="7.5" text-anchor="middle" fill="#475569">Did not eat breakfast</text>
+        </svg>
+      `,
+
+      // SVG 5 (No. 33 - Benar/Salah): Weekend Activities Schedule (Saturday & Sunday)
+      weekend_schedule: `
+        <svg viewBox="0 0 420 205" class="w-full h-auto rounded-xl bg-slate-900 border-2 border-slate-700 shadow-xs">
+          <text x="210" y="21" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#f8fafc">AISYAH'S WEEKEND ACTIVITIES (LAST WEEKEND)</text>
+
+          <!-- Saturday Card -->
+          <rect x="22" y="35" width="180" height="152" rx="12" fill="#1e293b" stroke="#0284c7" stroke-width="2"/>
+          <rect x="22" y="35" width="180" height="28" rx="10" fill="#0284c7"/>
+          <text x="112" y="53" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">SATURDAY</text>
+          <text x="36" y="82" font-size="8.5" font-weight="bold" fill="#7dd3fc">• 07:00 AM:</text>
+          <text x="44" y="95" font-size="8.5" fill="#e2e8f0">Cleaned her bedroom</text>
+          <text x="36" y="118" font-size="8.5" font-weight="bold" fill="#7dd3fc">• 10:00 AM:</text>
+          <text x="44" y="131" font-size="8.5" fill="#e2e8f0">Helped mother in kitchen</text>
+          <text x="36" y="154" font-size="8.5" font-weight="bold" fill="#7dd3fc">• 04:00 PM:</text>
+          <text x="44" y="167" font-size="8.5" fill="#e2e8f0">Played badminton in yard</text>
+
+          <!-- Sunday Card -->
+          <rect x="218" y="35" width="180" height="152" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <rect x="218" y="35" width="180" height="28" rx="10" fill="#10b981"/>
+          <text x="308" y="53" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">SUNDAY</text>
+          <text x="232" y="82" font-size="8.5" font-weight="bold" fill="#6ee7b7">• 08:00 AM:</text>
+          <text x="240" y="95" font-size="8.5" fill="#e2e8f0">Visited Grandma's house</text>
+          <text x="232" y="118" font-size="8.5" font-weight="bold" fill="#6ee7b7">• 01:00 PM:</text>
+          <text x="240" y="131" font-size="8.5" fill="#e2e8f0">Ate fried rice &amp; soto</text>
+          <text x="232" y="154" font-size="8.5" font-weight="bold" fill="#6ee7b7">• 07:30 PM:</text>
+          <text x="240" y="167" font-size="8.5" fill="#e2e8f0">Prepared school books</text>
+        </svg>
+      `
+    };
+
+    /**
+     * 2. BANK 35 SOAL ASAS 1 BAHASA INGGRIS KELAS 6 KURIKULUM MERDEKA
+     * - No 1–25: Pilihan Ganda (25 soal, 3 bergambar: No. 3, 11, 19) -> skor 1/soal
+     * - No 26–30: Pilihan Ganda Kompleks (5 soal, 1 bergambar: No. 27) -> skor 2/soal
+     * - No 31–35: Benar atau Salah (5 soal, 1 bergambar: No. 33) -> skor 1/soal
+     * - Komposisi Tingkat Kesulitan: 11 Mudah (31%), 17 Sedang (49%), 7 Sulit/HOTS (20%)
+     */
+    const QUESTIONS = [
+      // ==================== BAGIAN A: 25 PILIHAN GANDA ====================
+      {
+        id: 1,
+        type: 'pg',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Perhatikan kalimat berikut ini!\n"Cici and Aisyah ... English together in the living room last night."\nKata kerja bentuk lampau (Verb 2) yang tepat untuk melengkapi kalimat tersebut adalah ....',
+        options: [
+          'study',
+          'studied',
+          'studying',
+          'studies'
+        ],
+        correct: 1,
+        explanation: 'Keterangan waktu "last night" menunjukkan bentuk Simple Past Tense, sehingga kata kerja beraturan (regular verb) "study" berubah menjadi "studied".'
+      },
+      {
+        id: 2,
+        type: 'pg',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Yesterday afternoon, Made ... football with his friends in the school yard until five o\'clock.',
+        options: [
+          'played',
+          'play',
+          'plays',
+          'is playing'
+        ],
+        correct: 0,
+        explanation: 'Keterangan waktu "Yesterday afternoon" menandakan aktivitas masa lampau. Bentuk Verb 2 dari "play" adalah "played".'
+      },
+      {
+        id: 3,
+        type: 'pg',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Sedang',
+        points: 1,
+        image: 'studying_last_night',
+        imageCaption: 'Picture: Made\'s activity in his bedroom at 08:00 PM last night.',
+        text: 'Look at the picture carefully! What did Made do at eight o\'clock last night?',
+        options: [
+          'He watched a football match on television.',
+          'He slept in his bedroom.',
+          'He studied his English book at his desk.',
+          'He cooked fried noodles in the kitchen.'
+        ],
+        correct: 2,
+        explanation: 'Pada gambar terlihat Made duduk di meja belajar membuka buku Bahasa Inggris (English Book) pada pukul 08:00 PM tadi malam ("He studied his English book at his desk").'
+      },
+      {
+        id: 4,
+        type: 'pg',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Perhatikan percakapan singkat berikut!\nJoshua: "Did your mother cook soup yesterday morning?"\nLili: "Yes, she did. She ... delicious chicken soup for our breakfast."',
+        options: [
+          'cook',
+          'cooks',
+          'cooked',
+          'cooking'
+        ],
+        correct: 2,
+        explanation: 'Karena kalimat menanyakan kegiatan kemarin pagi ("yesterday morning"), kata kerja yang digunakan adalah Verb 2 yaitu "cooked".'
+      },
+      {
+        id: 5,
+        type: 'pg',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Manakah di antara kelompok kata kerja berikut yang seluruhnya merupakan kata kerja beraturan bentuk lampau (Regular Verbs - Verb 2)?',
+        options: [
+          'watched – washed – visited',
+          'went – ate – drank',
+          'saw – bought – wrote',
+          'read – slept – came'
+        ],
+        correct: 0,
+        explanation: '"Watched", "washed", dan "visited" adalah regular verbs yang berakhiran -ed, sedangkan pilihan lain merupakan irregular verbs.'
+      },
+      {
+        id: 6,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Last Sunday, my family and I ... to the zoo in the city. We saw elephants, giraffes, and tigers there.',
+        options: [
+          'go',
+          'goes',
+          'went',
+          'going'
+        ],
+        correct: 2,
+        explanation: 'Kata kerja "go" termasuk irregular verb; bentuk masa lampaunya (Verb 2) adalah "went".'
+      },
+      {
+        id: 7,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Ujang was very hungry after swimming. He ... two plates of fried rice and ... a glass of orange juice.',
+        options: [
+          'eat – drink',
+          'ate – drank',
+          'eats – drinks',
+          'eating – drinking'
+        ],
+        correct: 1,
+        explanation: 'Bentuk Verb 2 (irregular verb) dari "eat" adalah "ate", dan bentuk Verb 2 dari "drink" adalah "drank".'
+      },
+      {
+        id: 8,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Ibu guru menugaskan siswa mencari kata keterangan waktu (Adverb of Time) yang tepat untuk kalimat Simple Past Tense. Kata keterangan waktu yang paling tepat untuk melengkapi kalimat "We visited Borobudur Temple ..." adalah ....',
+        options: [
+          'tomorrow morning',
+          'next Sunday',
+          'two weeks ago',
+          'right now'
+        ],
+        correct: 2,
+        explanation: '"Two weeks ago" (dua minggu yang lalu) adalah penanda waktu lampau (Past Tense), sedangkan pilihan lainnya untuk masa depan atau sekarang.'
+      },
+      {
+        id: 9,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Yesterday, my father ... a new storybook for me at the bookstore near our school.',
+        options: [
+          'buy',
+          'buys',
+          'bought',
+          'buying'
+        ],
+        correct: 2,
+        explanation: 'Bentuk lampau (Verb 2) dari kata kerja tak beraturan "buy" (membeli) adalah "bought".'
+      },
+      {
+        id: 10,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Sulit',
+        points: 1,
+        text: 'Susunlah kata-kata acak berikut menjadi kalimat bahasa Inggris yang benar dan bermakna!\n"museum – went – last – students – to – sixth-grade – the – week"',
+        options: [
+          'Sixth-grade students went to the museum last week.',
+          'Went sixth-grade students to the museum last week.',
+          'The museum went to sixth-grade students last week.',
+          'Last week to the museum students sixth-grade went.'
+        ],
+        correct: 0,
+        explanation: 'Susunan kalimat aktif Simple Past Tense yang tepat adalah Subjek (Sixth-grade students) + Verb 2 (went) + Keterangan Tempat (to the museum) + Keterangan Waktu (last week).'
+      },
+      {
+        id: 11,
+        type: 'pg',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        image: 'museum_visit',
+        imageCaption: 'Picture: Cici and Aisyah\'s school trip to the National History Museum last week.',
+        text: 'Look at the picture above! Based on the picture, what did Cici and Aisyah see at the museum last week?',
+        options: [
+          'They saw a dinosaur fossil and an old painting.',
+          'They saw wild lions and swimming dolphins.',
+          'They saw airplanes and rockets at the airport.',
+          'They saw fresh vegetables at the traditional market.'
+        ],
+        correct: 0,
+        explanation: 'Pada gambar terlihat Cici dan Aisyah mengunjungi museum dan melihat kerangka fosil dinosaurus (Dinosaur Fossil) serta lukisan tua (Old Painting).'
+      },
+      {
+        id: 12,
+        type: 'pg',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Perhatikan penggunaan kata kerja bantu "was" dan "were" berikut!\n"I ... in the school library yesterday afternoon to borrow an encyclopedia."',
+        options: [
+          'were',
+          'was',
+          'are',
+          'am'
+        ],
+        correct: 1,
+        explanation: 'Subjek tunggal "I" dalam bentuk lampau (Past Tense) berpasangan dengan to be "was".'
+      },
+      {
+        id: 13,
+        type: 'pg',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Joshua, Made, and Bagas ... at the swimming pool last Saturday morning.',
+        options: [
+          'was',
+          'is',
+          'were',
+          'am'
+        ],
+        correct: 2,
+        explanation: 'Subjek jamak "Joshua, Made, and Bagas" (They) dalam bentuk lampau menggunakan to be "were".'
+      },
+      {
+        id: 14,
+        type: 'pg',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Bacalah dialog berikut dengan saksama!\nAisyah: "Where were you yesterday evening, Cici? I called you, but nobody answered."\nCici: "I ... at my grandmother\'s house in the village."',
+        options: [
+          'were',
+          'was',
+          'are',
+          'do'
+        ],
+        correct: 1,
+        explanation: 'Jawaban menggunakan subjek "I" untuk kejadian kemarin sore ("yesterday evening"), sehingga pasangan yang tepat adalah "was".'
+      },
+      {
+        id: 15,
+        type: 'pg',
+        bab: 'Unit 4: How Did Cici Feel Yesterday?',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Made won the first prize in the English storytelling competition yesterday. He was very ....',
+        options: [
+          'sad',
+          'angry',
+          'happy',
+          'sleepy'
+        ],
+        correct: 2,
+        explanation: 'Memenangkan juara pertama lomba bercerita membuat seseorang merasa senang/bahagia ("happy").'
+      },
+      {
+        id: 16,
+        type: 'pg',
+        bab: 'Unit 4: How Did Cici Feel Yesterday?',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Ujang forgot to bring his water bottle after running three laps around the field. He felt very ... and needed a glass of water.',
+        options: [
+          'thirsty',
+          'hungry',
+          'angry',
+          'scared'
+        ],
+        correct: 0,
+        explanation: 'Setelah berlari dan lupa membawa botol minum sehingga membutuhkan segelas air, perasaan yang tepat adalah haus ("thirsty").'
+      },
+      {
+        id: 17,
+        type: 'pg',
+        bab: 'Unit 4: How Did Cici Feel Yesterday?',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Perhatikan tanya jawab berikut!\nTeacher: "How did the students feel after cleaning the whole school garden?"\nMade: "They ... tired, Ma\'am, but they were proud."',
+        options: [
+          'was',
+          'were',
+          'is',
+          'did'
+        ],
+        correct: 1,
+        explanation: 'Subjek "They" diikuti kata sifat perasaan "tired" dalam bentuk lampau menggunakan "were".'
+      },
+      {
+        id: 18,
+        type: 'pg',
+        bab: 'Unit 5: What Did You Do Yesterday?',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Perhatikan kalimat tanya berikut!\nAisyah: "What ... you do in the garden yesterday morning?"\nLili: "I watered the flowers and swept the dry leaves."',
+        options: [
+          'do',
+          'does',
+          'did',
+          'were'
+        ],
+        correct: 2,
+        explanation: 'Untuk membentuk kalimat tanya dengan kata kerja aksi ("do/watered") pada waktu lampau ("yesterday morning"), digunakan kata bantu "did".'
+      },
+      {
+        id: 19,
+        type: 'pg',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        image: 'bali_holiday',
+        imageCaption: 'Picture: Joshua\'s family vacation in Bali last week.',
+        text: 'Look at the picture of Joshua\'s vacation above! Which sentence is TRUE based on the picture?',
+        options: [
+          'Joshua and his family were in a snowy mountain last week.',
+          'Joshua and his family were in Bali last week.',
+          'Joshua was alone in the classroom yesterday.',
+          'Joshua and his friends went to the library last week.'
+        ],
+        correct: 1,
+        explanation: 'Berdasarkan ilustrasi pantai, pohon kelapa, dan gapura Candi Bentar, kalimat yang benar adalah "Joshua and his family were in Bali last week."'
+      },
+      {
+        id: 20,
+        type: 'pg',
+        bab: 'Unit 5: What Did You Do Yesterday?',
+        difficulty: 'Sulit',
+        points: 1,
+        text: 'Bacalah penggalan percakapan berikut dengan teliti!\nBagas: "... did you go last holiday?"\nMade: "I went to Lake Toba in North Sumatra with my parents."\nKata tanya (Question Word) yang paling tepat untuk melengkapi pertanyaan Bagas adalah ....',
+        options: [
+          'Who',
+          'When',
+          'Where',
+          'How'
+        ],
+        correct: 2,
+        explanation: 'Jawaban Made menyebutkan nama tempat tujuan liburan ("to Lake Toba in North Sumatra"), sehingga kata tanya yang tepat adalah "Where" (Ke mana).'
+      },
+      {
+        id: 21,
+        type: 'pg',
+        bab: 'Unit 5: What Did You Do Yesterday?',
+        difficulty: 'Sulit',
+        points: 1,
+        text: 'Perhatikan aturan tata bahasa Simple Past Tense berikut!\n"Did Cici ... her homework before watching television last night?"\nBentuk kata kerja yang tepat untuk melengkapi kalimat tanya yang diawali kata "Did" tersebut adalah ....',
+        options: [
+          'finish',
+          'finished',
+          'finishes',
+          'finishing'
+        ],
+        correct: 0,
+        explanation: 'Dalam kalimat tanya lampau yang sudah menggunakan kata bantu "Did", kata kerja utamanya kembali ke bentuk dasar (Verb 1) yaitu "finish".'
+      },
+      {
+        id: 22,
+        type: 'pg',
+        bab: 'Unit 6: My Friend\'s Experience',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Bacalah teks singkat berikut!\n"Last Sunday, Ujang helped his father wash their car in front of the house. After that, they drank iced tea together."\nWhat did Ujang do last Sunday?',
+        options: [
+          'He painted the house wall.',
+          'He helped his father wash their car.',
+          'He went fishing at the river.',
+          'He repaired his bicycle alone.'
+        ],
+        correct: 1,
+        explanation: 'Pada kalimat pertama tertulis jelas: "Last Sunday, Ujang helped his father wash their car in front of the house."'
+      },
+      {
+        id: 23,
+        type: 'pg',
+        bab: 'Unit 6: My Friend\'s Experience',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Bacalah teks pengalaman berikut!\n"Two days ago, Lili went to her uncle\'s farm. She fed the rabbits, picked fresh strawberries, and took many photos. She was very happy."\nHow many activities did Lili do at her uncle\'s farm?',
+        options: [
+          'One activity',
+          'Two activities',
+          'Three activities',
+          'Four activities'
+        ],
+        correct: 2,
+        explanation: 'Terdapat 3 aktivitas yang dilakukan Lili di peternakan pamannya: (1) fed the rabbits, (2) picked fresh strawberries, dan (3) took many photos.'
+      },
+      {
+        id: 24,
+        type: 'pg',
+        bab: 'Unit 6: My Friend\'s Experience',
+        difficulty: 'Sulit',
+        points: 1,
+        text: 'Bacalah teks cerita berikut dengan cermat!\n"Yesterday morning, Bagas woke up at 06:45 AM. His school starts at 07:00 AM. He ran quickly to school without eating breakfast. During the flag ceremony, his stomach hurt and he felt weak."\nWhy did Bagas feel weak during the flag ceremony?',
+        options: [
+          'Because he played football all night.',
+          'Because he woke up late and did not eat breakfast.',
+          'Because he carried too many heavy books.',
+          'Because he drank too much cold milk.'
+        ],
+        correct: 1,
+        explanation: 'Bagas bangun kesiangan (06:45 AM) dan berangkat terburu-buru tanpa sarapan ("without eating breakfast"), sehingga perutnya sakit dan merasa lemas.'
+      },
+      {
+        id: 25,
+        type: 'pg',
+        bab: 'Unit 6: My Friend\'s Experience',
+        difficulty: 'Sulit',
+        points: 1,
+        text: 'Perhatikan kalimat negatif dalam Simple Past Tense berikut!\n"Yesterday was raining heavily, so we ... to the playground."\nBentuk kalimat negatif masa lampau yang paling tepat adalah ....',
+        options: [
+          'did not go',
+          'did not went',
+          'do not go',
+          'was not go'
+        ],
+        correct: 0,
+        explanation: 'Pola kalimat negatif Simple Past Tense menggunakan "did not (didn\'t) + Verb 1", sehingga bentuk yang benar adalah "did not go".'
+      },
+
+      // ==================== BAGIAN B: 5 PILIHAN GANDA KOMPLEKS ====================
+      {
+        id: 26,
+        type: 'pgk',
+        bab: 'Unit 1 & Unit 2: Regular and Irregular Verbs',
+        difficulty: 'Sedang',
+        points: 2,
+        text: 'Dalam menceritakan kegiatan masa lampau (Simple Past Tense), kita menggunakan kata kerja bentuk kedua (Verb 2). Manakah pasangan kata kerja Verb 1 dan Verb 2 berikut yang BENAR? (Pilih lebih dari satu jawaban benar)',
+        options: [
+          'go → went',
+          'eat → ate',
+          'visit → visited',
+          'buy → buyed'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Pasangan yang benar adalah go → went, eat → ate, dan visit → visited. Bentuk Verb 2 dari "buy" adalah "bought" (bukan buyed).'
+      },
+      {
+        id: 27,
+        type: 'pgk',
+        bab: 'Unit 4: How Did Cici Feel Yesterday?',
+        difficulty: 'Sedang',
+        points: 2,
+        image: 'feelings_yesterday',
+        imageCaption: 'Picture: Four students and their feelings yesterday.',
+        text: 'Look at the four pictures of students\' feelings yesterday! Which statements are CORRECT based on the picture? (Pilih lebih dari satu jawaban benar)',
+        options: [
+          'Cici was happy because she got a new bicycle.',
+          'Ujang was sad because he lost his favorite pen.',
+          'Made was sleepy because he slept late at night.',
+          'Lili was angry because she ate too much breakfast.'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Berdasarkan gambar: Cici was happy (got a new bicycle), Ujang was sad (lost his pen), dan Made was sleepy (slept late). Lili pada gambar merasa lapar ("hungry"), bukan marah.'
+      },
+      {
+        id: 28,
+        type: 'pgk',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Sulit',
+        points: 2,
+        text: 'Perhatikan aturan penggunaan "was" dan "were" dalam kalimat bahasa Inggris! Manakah kalimat-kalimat di bawah ini yang menggunakan "was" atau "were" secara TEPAT? (Pilih lebih dari satu jawaban benar)',
+        options: [
+          'She was in the library yesterday morning.',
+          'My parents were in Jakarta two days ago.',
+          'We was very happy at the beach last Sunday.',
+          'The weather was cold and windy last night.'
+        ],
+        correct: [0, 1, 3],
+        explanation: '"She was", "My parents were", dan "The weather was" sudah sesuai aturan subjek tunggal (was) dan jamak (were). Subjek "We" seharusnya memakai "were" (bukan was).'
+      },
+      {
+        id: 29,
+        type: 'pgk',
+        bab: 'Unit 5: What Did You Do Yesterday?',
+        difficulty: 'Sedang',
+        points: 2,
+        text: 'Bacalah dialog singkat antara Guru dan Aisyah berikut!\nTeacher: "Did you help your parents at home yesterday?"\nAisyah: "Yes, I did. I swept the floor, washed the dishes, and watered the plants."\nBerdasarkan dialog tersebut, pernyataan manakah yang BENAR? (Pilih lebih dari satu jawaban benar)',
+        options: [
+          'Aisyah helped her parents at home yesterday.',
+          'Aisyah swept the floor and washed the dishes.',
+          'Aisyah watered the plants at home.',
+          'Aisyah played video games all day yesterday.'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Berdasarkan jawaban Aisyah ("Yes, I did"), ia membantu orang tuanya dengan menyapu lantai, mencuci piring, dan menyiram tanaman.'
+      },
+      {
+        id: 30,
+        type: 'pgk',
+        bab: 'Unit 6: My Friend\'s Experience',
+        difficulty: 'Sulit',
+        points: 2,
+        text: 'Bacalah teks pengalaman Made berikut!\n"Last month, Made and his classmates visited a batik workshop in Yogyakarta. They learned how to draw batik patterns using canting. After that, they bought some batik handkerchiefs as souvenirs. It was an unforgettable experience."\nManakah informasi yang SESUAI dengan isi teks di atas? (Pilih lebih dari satu jawaban benar)',
+        options: [
+          'Made visited a batik workshop in Yogyakarta last month.',
+          'They learned how to draw batik patterns using canting.',
+          'They bought some batik handkerchiefs as souvenirs.',
+          'Made went to Yogyakarta alone without his classmates.'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Teks menjelaskan Made pergi bersama teman sekelasnya ("with his classmates") ke sanggar batik di Yogyakarta, belajar membatik dengan canting, dan membeli sapu tangan batik.'
+      },
+
+      // ==================== BAGIAN C: 5 SOAL BENAR / SALAH ====================
+      {
+        id: 31,
+        type: 'bs',
+        bab: 'Unit 1: I Studied Last Night',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Read the statement carefully:\n"In English, the sentence \'She watched a cartoon movie last night\' is in the Simple Past Tense because it uses the Verb 2 \'watched\' and the past time expression \'last night\'."',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        explanation: 'BENAR. Kalimat tersebut menggunakan kata kerja bentuk lampau "watched" dan keterangan waktu lampau "last night".'
+      },
+      {
+        id: 32,
+        type: 'bs',
+        bab: 'Unit 2: We Went to a Museum Last Week',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Read the statement carefully:\n"The past tense form (Verb 2) of the irregular verb \'write\' is \'writed\', and the past tense form of \'see\' is \'seed\'."',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'SALAH. "Write" dan "see" adalah kata kerja tak beraturan (irregular verbs); bentuk Verb 2 yang benar adalah "wrote" dan "saw".'
+      },
+      {
+        id: 33,
+        type: 'bs',
+        bab: 'Unit 5 & Unit 6: Weekend Activities',
+        difficulty: 'Sedang',
+        points: 1,
+        image: 'weekend_schedule',
+        imageCaption: 'Picture: Aisyah\'s schedule of activities on Saturday and Sunday.',
+        text: 'Look at Aisyah\'s weekend schedule above!\n"Based on the schedule, Aisyah visited her grandmother\'s house on Saturday morning and cleaned her bedroom on Sunday afternoon."',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'SALAH. Pada jadwal terlihat Aisyah membersihkan kamar tidur pada hari Sabtu pagi (Saturday 07:00 AM) dan mengunjungi rumah nenek pada hari Minggu pagi (Sunday 08:00 AM).'
+      },
+      {
+        id: 34,
+        type: 'bs',
+        bab: 'Unit 4: How Did Cici Feel Yesterday?',
+        difficulty: 'Mudah',
+        points: 1,
+        text: 'Read the statement carefully:\n"When someone has not eaten anything since morning, he or she usually feels \'hungry\'."',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        explanation: 'BENAR. Jika seseorang belum makan apa pun sejak pagi, perasaan yang dialami adalah lapar ("hungry").'
+      },
+      {
+        id: 35,
+        type: 'bs',
+        bab: 'Unit 3: I Was in Bali Last Week',
+        difficulty: 'Sedang',
+        points: 1,
+        text: 'Read the statement carefully:\n"In English grammar, we use \'were\' for singular subjects like \'I, He, She, It\', and we use \'was\' for plural subjects like \'You, We, They\'."',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        explanation: 'SALAH. Aturannya terbalik: "was" digunakan untuk subjek tunggal (I, He, She, It), sedangkan "were" digunakan untuk subjek jamak/You (You, We, They).'
+      }
+    ];
+
+    /**
+     * 3. STORAGE KEYS & KONSTANTA UJIAN
+     */
+    const STORAGE_KEYS = {
+      ACTIVE_SESSION: 'asas6_binggris_active_session_v1',
+      SUBMITTED_FLAG: 'asas6_binggris_device_submitted_v1',
+      RESULTS_DB: 'asas6_binggris_results_db_v1',
+      GAS_URL: 'asas6_binggris_gas_url_v1',
+      SHOW_SCORE_STUDENT: 'asas6_binggris_show_score_v1',
+      ADMIN_PIN: 'asas6_binggris_admin_pin_v1'
+    };
+
+    const DEFAULT_ADMIN_PIN = '123456';
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit (5400 detik)
+    const MAX_TAB_VIOLATIONS = 3;
+
+    let examState = {
+      isRunning: false,
+      student: null,
+      currentIndex: 0,
+      answers: {},
+      flagged: {},
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      startTime: null,
+      violations: 0,
+      timerInterval: null
+    };
+
+    /**
+     * 4. INISIALISASI HALAMAN
+     */
+    window.onload = function () {
+      lucide.createIcons();
+      updateNetworkStatus();
+      window.addEventListener('online', updateNetworkStatus);
+      window.addEventListener('offline', updateNetworkStatus);
+
+      checkDeviceSubmittedStatus();
+
+      const savedSession = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      if (savedSession) {
+        try {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.isRunning && parsed.student) {
+            examState = { ...examState, ...parsed, timerInterval: null };
+            resumeExamSession();
+            showToast('Sesi ujian Anda dipulihkan otomatis.', 'info');
+          }
+        } catch (e) {
+          console.error('Gagal memulihkan sesi:', e);
+        }
+      }
+
+      retrySyncPending(true);
+      setupAntiCheatingListeners();
+    };
+
+    function getActiveAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+    }
+
+    function getActiveGasUrl() {
+      const localUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL) || '';
+      return localUrl.trim() || GOOGLE_SCRIPT_URL.trim();
+    }
+
+    function updateNetworkStatus() {
+      const badge = document.getElementById('network-badge');
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Online</span>';
+      } else {
+        badge.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Offline</span>';
+      }
+    }
+
+    function checkDeviceSubmittedStatus() {
+      const submittedInfo = localStorage.getItem(STORAGE_KEYS.SUBMITTED_FLAG);
+      const banner = document.getElementById('already-submitted-banner');
+      if (submittedInfo) {
+        try {
+          const info = JSON.parse(submittedInfo);
+          banner.classList.remove('hidden');
+          document.getElementById('already-submitted-detail').textContent =
+            `Tercatat atas nama ${info.nama} (${info.kelas}) pada ${info.submittedAt}. Setiap peserta hanya dapat mengerjakan 1 kali. Hubungi Guru jika ingin mereset perangkat.`;
+        } catch (e) {
+          banner.classList.remove('hidden');
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function showView(viewId) {
+      ['view-welcome', 'view-identity', 'view-exam', 'view-complete'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function goToIdentityForm() {
+      const submittedInfo = localStorage.getItem(STORAGE_KEYS.SUBMITTED_FLAG);
+      if (submittedInfo) {
+        showToast('Perangkat ini sudah menyelesaikan ujian. Hubungi guru jika perlu reset.', 'warning');
+        return;
+      }
+      showView('view-identity');
+    }
+
+    /**
+     * 5. MULAI & PULIHKAN SESI UJIAN
+     */
+    function handleStartExam(event) {
+      event.preventDefault();
+      const submittedInfo = localStorage.getItem(STORAGE_KEYS.SUBMITTED_FLAG);
+      if (submittedInfo) {
+        showToast('Ujian sudah pernah dikerjakan di perangkat ini.', 'error');
+        return;
+      }
+
+      const nama = document.getElementById('input-nama').value.trim();
+      const nisn = document.getElementById('input-nisn').value.trim();
+      const kelas = document.getElementById('input-kelas').value;
+
+      if (!nama || !nisn || !kelas) {
+        showToast('Mohon lengkapi Nama, NISN, dan Kelas.', 'error');
+        return;
+      }
+
+      const localDb = getLocalResults();
+      if (localDb.some(item => String(item.nisn).trim() === nisn)) {
+        showToast(`NISN ${nisn} sudah tercatat menyelesaikan ujian!`, 'error');
+        return;
+      }
+
+      examState = {
+        isRunning: true,
+        student: { nama, nisn, kelas },
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        startTime: Date.now(),
+        violations: 0,
+        timerInterval: null
+      };
+
+      saveActiveSession();
+      resumeExamSession();
+    }
+
+    function resumeExamSession() {
+      const { student } = examState;
+      document.getElementById('exam-student-name').textContent = student.nama;
+      document.getElementById('exam-student-meta').textContent = `Kelas ${student.kelas} • NISN: ${student.nisn}`;
+      document.getElementById('exam-avatar').textContent = student.nama.substring(0, 2).toUpperCase();
+
+      updateViolationBadge();
+      showView('view-exam');
+      renderNavigationGrids();
+      renderQuestion(examState.currentIndex);
+      startExamTimer();
+    }
+
+    function saveActiveSession() {
+      const toSave = {
+        isRunning: examState.isRunning,
+        student: examState.student,
+        currentIndex: examState.currentIndex,
+        answers: examState.answers,
+        flagged: examState.flagged,
+        remainingSeconds: examState.remainingSeconds,
+        startTime: examState.startTime,
+        violations: examState.violations
+      };
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(toSave));
+    }
+
+    /**
+     * 6. TIMER HITUNG MUNDUR 90 MENIT
+     */
+    function startExamTimer() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      updateTimerDisplay();
+
+      examState.timerInterval = setInterval(() => {
+        if (!examState.isRunning) {
+          clearInterval(examState.timerInterval);
+          return;
+        }
+        examState.remainingSeconds--;
+        if (examState.remainingSeconds % 5 === 0) {
+          saveActiveSession();
+        }
+        updateTimerDisplay();
+
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(examState.timerInterval);
+          showToast('Waktu ujian habis! Jawaban otomatis dikirim.', 'warning');
+          submitExam('timeout');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, examState.remainingSeconds) / 60);
+      const secs = Math.max(0, examState.remainingSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timer-display').textContent = formatted;
+
+      const timerBox = document.getElementById('timer-box');
+      if (examState.remainingSeconds <= 300) {
+        timerBox.classList.remove('bg-slate-900', 'border-slate-800');
+        timerBox.classList.add('bg-rose-600', 'border-rose-400', 'timer-danger');
+      }
+    }
+
+    /**
+     * 7. ANTI-CHEATING: DETEKSI PINDAH TAB / KELUAR APLIKASI
+     */
+    let lastViolationTimestamp = 0;
+    function setupAntiCheatingListeners() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && examState.isRunning) {
+          registerTabViolation();
+        }
+      });
+      window.addEventListener('blur', () => {
+        if (examState.isRunning) {
+          registerTabViolation();
+        }
+      });
+    }
+
+    function registerTabViolation() {
+      const now = Date.now();
+      if (now - lastViolationTimestamp < 2000) return;
+      lastViolationTimestamp = now;
+
+      examState.violations++;
+      saveActiveSession();
+      updateViolationBadge();
+
+      if (examState.violations >= MAX_TAB_VIOLATIONS) {
+        closeModal('modal-tab-warning');
+        showToast('Batas pelanggaran pindah tab tercapai! Ujian otomatis dikumpulkan.', 'error');
+        submitExam('violation_limit');
+      } else {
+        document.getElementById('tab-warning-count-text').textContent =
+          `Peringatan ke-${examState.violations} dari maksimal ${MAX_TAB_VIOLATIONS} kali. Jika mencapai 3 kali, ujian otomatis berakhir!`;
+        document.getElementById('modal-tab-warning').classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function updateViolationBadge() {
+      const badge = document.getElementById('violation-badge');
+      if (examState.violations > 0) {
+        badge.classList.remove('hidden');
+        badge.textContent = `Peringatan Tab: ${examState.violations}/${MAX_TAB_VIOLATIONS}`;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 8. RENDER SOAL, PILIHAN JAWABAN & NAVIGASI NOMOR
+     */
+    function renderQuestion(index) {
+      examState.currentIndex = index;
+      saveActiveSession();
+
+      const q = QUESTIONS[index];
+      document.getElementById('q-number-badge').textContent = `Soal No. ${q.id}`;
+
+      const typeLabels = {
+        pg: 'Pilihan Ganda',
+        pgk: 'Pilihan Ganda Kompleks',
+        bs: 'Benar / Salah'
+      };
+      document.getElementById('q-type-badge').textContent = typeLabels[q.type];
+
+      const hintEl = document.getElementById('q-instruction-hint');
+      if (q.type === 'pgk') {
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      const imgContainer = document.getElementById('q-image-container');
+      if (q.image && SVG_ASSETS[q.image]) {
+        imgContainer.classList.remove('hidden');
+        document.getElementById('q-svg-slot').innerHTML = SVG_ASSETS[q.image];
+        document.getElementById('q-image-caption').textContent = q.imageCaption || '';
+      } else {
+        imgContainer.classList.add('hidden');
+        document.getElementById('q-svg-slot').innerHTML = '';
+      }
+
+      document.getElementById('q-text').innerHTML = q.text.replace(/\n/g, '<br/>');
+
+      const isFlagged = !!examState.flagged[q.id];
+      const flagBtn = document.getElementById('btn-flag-question');
+      const flagText = document.getElementById('flag-btn-text');
+      if (isFlagged) {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-500 bg-amber-400 text-slate-950 font-bold text-xs transition';
+        flagText.textContent = 'Ditandai Tinjau';
+      } else {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition';
+        flagText.textContent = 'Tandai Tinjau';
+      }
+
+      const optionsContainer = document.getElementById('q-options-container');
+      optionsContainer.innerHTML = '';
+      const currentAns = examState.answers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let isSelected = false;
+        if (q.type === 'pgk') {
+          isSelected = Array.isArray(currentAns) && currentAns.includes(optIdx);
+        } else {
+          isSelected = currentAns === optIdx;
+        }
+
+        btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 ${
+          isSelected
+            ? 'border-cyan-600 bg-cyan-50/90 text-slate-950 shadow-xs'
+            : 'border-slate-200 bg-white hover:border-cyan-300 hover:bg-slate-50 text-slate-800'
+        }`;
+
+        let indicatorHtml = '';
+        if (q.type === 'pg') {
+          indicatorHtml = `<span class="w-8 h-8 rounded-xl font-display font-extrabold text-sm flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-cyan-600 text-white' : 'bg-slate-100 text-slate-700'
+          }">${letters[optIdx]}</span>`;
+        } else if (q.type === 'pgk') {
+          indicatorHtml = `<span class="w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+            isSelected ? 'bg-cyan-600 border-cyan-600 text-white' : 'border-slate-300 bg-white'
+          }">${isSelected ? '✓' : ''}</span>`;
+        } else {
+          indicatorHtml = `<span class="w-8 h-8 rounded-xl font-display font-extrabold text-sm flex items-center justify-center shrink-0 ${
+            isSelected
+              ? (optIdx === 0 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
+              : 'bg-slate-100 text-slate-700'
+          }">${optIdx === 0 ? 'B' : 'S'}</span>`;
+        }
+
+        btn.innerHTML = `
+          ${indicatorHtml}
+          <span class="text-sm sm:text-base font-medium leading-snug pt-1">${optText}</span>
+        `;
+
+        btn.onclick = () => selectOption(q, optIdx);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev').disabled = index === 0;
+      if (index === QUESTIONS.length - 1) {
+        document.getElementById('btn-next').classList.add('hidden');
+        document.getElementById('btn-finish-exam').classList.remove('hidden');
+      } else {
+        document.getElementById('btn-next').classList.remove('hidden');
+        document.getElementById('btn-finish-exam').classList.add('hidden');
+      }
+
+      updateProgressAndNavUI();
+    }
+
+    function selectOption(question, optIdx) {
+      if (question.type === 'pgk') {
+        let arr = Array.isArray(examState.answers[question.id]) ? [...examState.answers[question.id]] : [];
+        if (arr.includes(optIdx)) {
+          arr = arr.filter(i => i !== optIdx);
+        } else {
+          arr.push(optIdx);
+          arr.sort();
+        }
+        if (arr.length === 0) {
+          delete examState.answers[question.id];
+        } else {
+          examState.answers[question.id] = arr;
+        }
+      } else {
+        examState.answers[question.id] = optIdx;
+      }
+
+      saveActiveSession();
+      renderQuestion(examState.currentIndex);
+    }
+
+    function toggleFlagCurrent() {
+      const qId = QUESTIONS[examState.currentIndex].id;
+      examState.flagged[qId] = !examState.flagged[qId];
+      saveActiveSession();
+      renderQuestion(examState.currentIndex);
+    }
+
+    function prevQuestion() {
+      if (examState.currentIndex > 0) {
+        renderQuestion(examState.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (examState.currentIndex < QUESTIONS.length - 1) {
+        renderQuestion(examState.currentIndex + 1);
+      }
+    }
+
+    function isQuestionAnswered(qId) {
+      const ans = examState.answers[qId];
+      if (Array.isArray(ans)) return ans.length > 0;
+      return ans !== undefined && ans !== null;
+    }
+
+    function updateProgressAndNavUI() {
+      const answeredCount = QUESTIONS.filter(q => isQuestionAnswered(q.id)).length;
+      const percent = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+      document.getElementById('answered-counter-badge').textContent = `${answeredCount}/${QUESTIONS.length}`;
+      document.getElementById('progress-percent-text').textContent = `${percent}% (${answeredCount} dari ${QUESTIONS.length} soal terjawab)`;
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+      renderNavigationGrids();
+    }
+
+    function renderNavigationGrids() {
+      const desktopGrid = document.getElementById('desktop-nav-grid');
+      const mobileGrid = document.getElementById('mobile-nav-grid');
+      if (!desktopGrid || !mobileGrid) return;
+
+      let html = '';
+      QUESTIONS.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q.id);
+        const flagged = !!examState.flagged[q.id];
+        const isCurrent = idx === examState.currentIndex;
+
+        let colorClass = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (flagged) {
+          colorClass = 'bg-amber-400 text-slate-950 border-amber-500 font-extrabold';
+        } else if (answered) {
+          colorClass = 'bg-emerald-600 text-white border-emerald-700 font-bold';
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-blue-600' : '';
+
+        html += `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-xl border text-xs sm:text-sm font-display transition flex items-center justify-center ${colorClass} ${ringClass}">
+            ${q.id}
+          </button>
+        `;
+      });
+
+      desktopGrid.innerHTML = html;
+      mobileGrid.innerHTML = html;
+    }
+
+    function jumpToQuestion(idx) {
+      renderQuestion(idx);
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function toggleNavDrawer() {
+      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+    }
+
+    /**
+     * 9. KONFIRMASI & KOREKSI OTOMATIS
+     */
+    function openConfirmFinishModal() {
+      const answeredCount = QUESTIONS.filter(q => isQuestionAnswered(q.id)).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+      const flaggedCount = Object.values(examState.flagged).filter(Boolean).length;
+
+      let summary = `Anda telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong>.`;
+      if (unansweredCount > 0) {
+        summary += ` Masih ada <span class="text-rose-600 font-bold">${unansweredCount} soal belum dijawab</span>.`;
+      }
+      if (flaggedCount > 0) {
+        summary += ` Terdapat <span class="text-amber-700 font-bold">${flaggedCount} soal ditandai tinjau</span>.`;
+      }
+      summary += `<br/>Apakah Anda yakin ingin mengakhiri ujian sekarang?`;
+
+      document.getElementById('confirm-finish-summary').innerHTML = summary;
+      document.getElementById('modal-confirm-finish').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function calculateExamResult() {
+      let benar = 0;
+      let salah = 0;
+      let kosong = 0;
+      let skorPerolehan = 0;
+      const maxSkor = 40;
+      const detailedAnswers = {};
+
+      QUESTIONS.forEach(q => {
+        const ans = examState.answers[q.id];
+        detailedAnswers[`No_${q.id}`] = ans !== undefined ? ans : '-';
+
+        if (!isQuestionAnswered(q.id)) {
+          kosong++;
+          return;
+        }
+
+        let isCorrect = false;
+        if (q.type === 'pgk') {
+          const userSorted = [...ans].sort().join(',');
+          const keySorted = [...q.correct].sort().join(',');
+          isCorrect = userSorted === keySorted;
+        } else {
+          isCorrect = ans === q.correct;
+        }
+
+        if (isCorrect) {
+          benar++;
+          skorPerolehan += q.points;
+        } else {
+          salah++;
+        }
+      });
+
+      const nilaiAkhir = Math.round((skorPerolehan / maxSkor) * 100);
+      return { benar, salah, kosong, skor: skorPerolehan, maxSkor, nilai: nilaiAkhir, answers: detailedAnswers };
+    }
+
+    function submitExam(reason = 'manual') {
+      closeModal('modal-confirm-finish');
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+
+      const usedSeconds = Math.max(1, EXAM_DURATION_SECONDS - examState.remainingSeconds);
+      const mins = Math.floor(usedSeconds / 60);
+      const secs = usedSeconds % 60;
+      const durasiStr = `${mins} menit ${secs} detik`;
+
+      const evalResult = calculateExamResult();
+      const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+      const finalRecord = {
+        id: 'RES-' + Date.now(),
+        submittedAt: nowStr,
+        nama: examState.student.nama,
+        nisn: examState.student.nisn,
+        kelas: examState.student.kelas,
+        benar: evalResult.benar,
+        salah: evalResult.salah,
+        kosong: evalResult.kosong,
+        skor: evalResult.skor,
+        nilai: evalResult.nilai,
+        durasi: durasiStr,
+        violations: examState.violations,
+        reason: reason,
+        answers: evalResult.answers,
+        synced: false
+      };
+
+      examState.isRunning = false;
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      localStorage.setItem(STORAGE_KEYS.SUBMITTED_FLAG, JSON.stringify({
+        nama: finalRecord.nama,
+        kelas: finalRecord.kelas,
+        submittedAt: finalRecord.submittedAt
+      }));
+
+      const db = getLocalResults();
+      db.push(finalRecord);
+      localStorage.setItem(STORAGE_KEYS.RESULTS_DB, JSON.stringify(db));
+
+      renderCompletionPage(finalRecord);
+      checkDeviceSubmittedStatus();
+      sendRecordToGoogleSheets(finalRecord);
+    }
+
+    function renderCompletionPage(record) {
+      document.getElementById('res-nama').textContent = record.nama;
+      document.getElementById('res-nisn').textContent = record.nisn;
+      document.getElementById('res-kelas').textContent = record.kelas;
+      document.getElementById('res-answered-count').textContent = `${record.benar + record.salah} dari ${QUESTIONS.length} soal`;
+      document.getElementById('res-duration').textContent = record.durasi;
+      document.getElementById('res-violations').textContent = record.violations === 0 ? 'Tertib (0 pelanggaran)' : `${record.violations}x pindah layar`;
+
+      const showScore = localStorage.getItem(STORAGE_KEYS.SHOW_SCORE_STUDENT) === 'true';
+      if (showScore) {
+        document.getElementById('student-score-reveal-box').classList.remove('hidden');
+        document.getElementById('student-score-hidden-note').classList.add('hidden');
+        document.getElementById('res-score-value').textContent = record.nilai;
+        document.getElementById('res-score-breakdown').textContent = `Benar: ${record.benar} | Salah: ${record.salah} | Kosong: ${record.kosong}`;
+      } else {
+        document.getElementById('student-score-reveal-box').classList.add('hidden');
+        document.getElementById('student-score-hidden-note').classList.remove('hidden');
+      }
+
+      showView('view-complete');
+    }
+
+    /**
+     * 10. INTEGRASI GOOGLE APPS SCRIPT & GOOGLE DRIVE
+     */
+    async function sendRecordToGoogleSheets(record) {
+      const gasUrl = getActiveGasUrl();
+      const statusBox = document.getElementById('sync-status-box');
+      const statusTitle = document.getElementById('sync-status-title');
+      const statusDesc = document.getElementById('sync-status-desc');
+      const retryBtn = document.getElementById('btn-retry-sync');
+
+      if (!gasUrl) {
+        if (statusBox) {
+          statusBox.className = 'rounded-2xl p-4 border flex items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900';
+          statusTitle.textContent = 'Tersimpan di Penyimpanan Lokal Perangkat';
+          statusDesc.textContent = 'URL Google Drive Guru belum diatur. Guru dapat mengunduh rekap lewat Panel Guru.';
+        }
+        return;
+      }
+
+      if (!navigator.onLine) {
+        if (statusBox) {
+          statusBox.className = 'rounded-2xl p-4 border flex items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900';
+          statusTitle.textContent = 'Menunggu Koneksi Internet (Offline)';
+          statusDesc.textContent = 'Jawaban aman tersimpan di HP dan akan dikirim otomatis saat koneksi pulih.';
+          retryBtn.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+
+        const db = getLocalResults();
+        const idx = db.findIndex(r => r.id === record.id);
+        if (idx !== -1) {
+          db[idx].synced = true;
+          localStorage.setItem(STORAGE_KEYS.RESULTS_DB, JSON.stringify(db));
+        }
+
+        if (statusBox) {
+          statusBox.className = 'rounded-2xl p-4 border flex items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900';
+          statusTitle.textContent = 'Terkirim ke Google Drive Guru!';
+          statusDesc.textContent = 'Data jawaban dan nilai telah direkam ke Google Sheets SDN 014 Karya Tunas Jaya.';
+          retryBtn.classList.add('hidden');
+        }
+      } catch (error) {
+        if (statusBox) {
+          statusBox.className = 'rounded-2xl p-4 border flex items-center justify-between gap-3 bg-rose-50 border-rose-200 text-rose-900';
+          statusTitle.textContent = 'Gagal Mengirim ke Server';
+          statusDesc.textContent = 'Jawaban tetap aman di perangkat. Tekan tombol Kirim Ulang saat sinyal stabil.';
+          retryBtn.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function retrySyncPending(silent = false) {
+      const gasUrl = getActiveGasUrl();
+      if (!gasUrl || !navigator.onLine) {
+        if (!silent) showToast('Pastikan URL Google Script sudah diisi dan internet aktif.', 'warning');
+        return;
+      }
+
+      const db = getLocalResults();
+      const pending = db.filter(r => !r.synced);
+      if (pending.length > 0) {
+        for (const rec of pending) {
+          await sendRecordToGoogleSheets(rec);
+        }
+        renderAdminRekapTable();
+        if (!silent) showToast(`Berhasil menyinkronkan ${pending.length} data tertunda!`, 'success');
+      } else if (!silent) {
+        showToast('Semua data lokal sudah tersinkronisasi.', 'info');
+      }
+    }
+
+    /**
+     * 11. PANEL ADMIN GURU: REKAP, EXCEL, BANK SOAL, GAS SETUP
+     */
+    function getLocalResults() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.RESULTS_DB)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById('modal-admin').classList.remove('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-dashboard-box').classList.add('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === getActiveAdminPin()) {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        loadAdminDashboardData();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      ['rekap', 'soal', 'gdrive', 'pengaturan'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900 whitespace-nowrap';
+      });
+
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-cyan-700 border-t border-x border-slate-200 whitespace-nowrap';
+    }
+
+    function loadAdminDashboardData() {
+      renderAdminRekapTable();
+      renderAdminQuestionsList();
+
+      const activeUrl = getActiveGasUrl();
+      document.getElementById('input-gas-url').value = activeUrl;
+      const statusBadge = document.getElementById('gas-connection-status-badge');
+      if (activeUrl) {
+        statusBadge.textContent = 'Terhubung ke Web App';
+        statusBadge.className = 'font-bold text-emerald-700';
+      } else {
+        statusBadge.textContent = 'Belum terhubung (Mode Lokal)';
+        statusBadge.className = 'font-bold text-amber-700';
+      }
+
+      const showScore = localStorage.getItem(STORAGE_KEYS.SHOW_SCORE_STUDENT) === 'true';
+      document.getElementById('toggle-show-score-student').checked = showScore;
+      lucide.createIcons();
+    }
+
+    function renderAdminRekapTable() {
+      const tbody = document.getElementById('admin-rekap-tbody');
+      const db = getLocalResults();
+
+      document.getElementById('stat-total-students').textContent = db.length;
+      if (db.length > 0) {
+        const scores = db.map(r => Number(r.nilai) || 0);
+        const avg = Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10;
+        document.getElementById('stat-avg-score').textContent = avg;
+        document.getElementById('stat-max-score').textContent = Math.max(...scores);
+        document.getElementById('stat-min-score').textContent = Math.min(...scores);
+      } else {
+        document.getElementById('stat-avg-score').textContent = '0';
+        document.getElementById('stat-max-score').textContent = '0';
+        document.getElementById('stat-min-score').textContent = '0';
+      }
+
+      if (db.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="p-6 text-center text-slate-500">
+              Belum ada data peserta yang menyelesaikan ujian di perangkat ini. Klik <strong>"Jalankan Simulasi Siswa"</strong> untuk menguji rekap, pengiriman Drive &amp; ekspor Excel.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = db.map((r, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-semibold">${i + 1}</td>
+          <td class="p-3 text-slate-500 whitespace-nowrap">${r.submittedAt}</td>
+          <td class="p-3 font-bold text-slate-900">${r.nama}</td>
+          <td class="p-3 font-mono">${r.nisn}</td>
+          <td class="p-3">${r.kelas}</td>
+          <td class="p-3 text-center whitespace-nowrap">
+            <span class="text-emerald-700 font-bold">${r.benar}</span> /
+            <span class="text-rose-600 font-bold">${r.salah}</span> /
+            <span class="text-slate-400">${r.kosong}</span>
+          </td>
+          <td class="p-3 text-center font-bold">${r.skor}/40</td>
+          <td class="p-3 text-center">
+            <span class="px-2.5 py-1 rounded-lg font-extrabold ${r.nilai >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${r.nilai}
+            </span>
+          </td>
+          <td class="p-3 text-center">${r.violations}x</td>
+          <td class="p-3 text-center">
+            ${r.synced
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Terkirim</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">Lokal</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdminQuestionsList() {
+      const container = document.getElementById('admin-questions-list');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = QUESTIONS.map(q => {
+        let keyText = '';
+        if (q.type === 'pg') {
+          keyText = `${letters[q.correct]}. ${q.options[q.correct]}`;
+        } else if (q.type === 'pgk') {
+          keyText = q.correct.map(idx => `✓ ${q.options[idx]}`).join(' | ');
+        } else {
+          keyText = q.options[q.correct];
+        }
+
+        const diffBadgeColor =
+          q.difficulty === 'Mudah' ? 'bg-emerald-100 text-emerald-800' :
+          q.difficulty === 'Sedang' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-bold text-xs">No. ${q.id}</span>
+                <span class="font-semibold text-slate-600 text-xs">${q.bab}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md font-bold text-[11px] ${diffBadgeColor}">${q.difficulty}</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 font-bold text-[11px]">Skor: ${q.points}</span>
+              </div>
+            </div>
+            <p class="text-slate-800 leading-relaxed">${q.text.replace(/\n/g, '<br/>')}</p>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1 text-xs">
+              <p class="font-bold">Kunci Jawaban: ${keyText}</p>
+              <p class="text-emerald-800 font-normal">Pembahasan: ${q.explanation}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function runSimulationStudent() {
+      const sampleNames = ['Aisyah Putri Ramadhani', 'Fathan Alfarizi Pratama', 'Kirana Dewi Anggraini', 'Rizky Maulana Saputra', 'Salsabila Zahra Nafisa'];
+      const classes = ['VI-A', 'VI-B', 'VI-C'];
+      const randName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+      const randNisn = '014' + Math.floor(1000000 + Math.random() * 9000000);
+      const randKelas = classes[Math.floor(Math.random() * classes.length)];
+
+      let benar = 0, salah = 0, kosong = 0, skor = 0;
+      const answers = {};
+      QUESTIONS.forEach(q => {
+        const isRight = Math.random() < 0.85;
+        if (isRight) {
+          benar++;
+          skor += q.points;
+          answers[`No_${q.id}`] = q.correct;
+        } else {
+          salah++;
+          answers[`No_${q.id}`] = q.type === 'pgk' ? [0] : 0;
+        }
+      });
+
+      const nilai = Math.round((skor / 40) * 100);
+      const simRecord = {
+        id: 'SIM-' + Date.now(),
+        submittedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+        nama: randName + ' (Simulasi)',
+        nisn: randNisn,
+        kelas: randKelas,
+        benar, salah, kosong, skor, nilai,
+        durasi: '43 menit 10 detik',
+        violations: 0,
+        answers,
+        synced: false
+      };
+
+      const db = getLocalResults();
+      db.push(simRecord);
+      localStorage.setItem(STORAGE_KEYS.RESULTS_DB, JSON.stringify(db));
+
+      await sendRecordToGoogleSheets(simRecord);
+      renderAdminRekapTable();
+      showToast('Data siswa simulasi berhasil dibuat!', 'success');
+    }
+
+    function exportToExcel() {
+      const db = getLocalResults();
+      if (db.length === 0) {
+        showToast('Belum ada data untuk diekspor ke Excel.', 'warning');
+        return;
+      }
+
+      const rows = db.map((r, idx) => ({
+        'No': idx + 1,
+        'Waktu Selesai': r.submittedAt,
+        'Nama Lengkap': r.nama,
+        'NISN / No Peserta': r.nisn,
+        'Kelas': r.kelas,
+        'Jumlah Benar': r.benar,
+        'Jumlah Salah': r.salah,
+        'Tidak Dijawab': r.kosong,
+        'Skor Perolehan (Maks 40)': r.skor,
+        'Nilai Akhir (0-100)': r.nilai,
+        'Durasi Pengerjaan': r.durasi,
+        'Pelanggaran Pindah Tab': r.violations
+      }));
+
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Rekap ASAS 1 Bahasa Inggris');
+        XLSX.writeFile(wb, 'Rekap_ASAS1_BahasaInggris_Kelas6_SDN014.xlsx');
+        showToast('File Excel (.xlsx) berhasil diunduh!', 'success');
+      } else {
+        const headers = Object.keys(rows[0]).join(',');
+        const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows.map(r => Object.values(r).map(v => `"${v}"`).join(','))].join('\n');
+        const link = document.createElement('a');
+        link.setAttribute('href', encodeURI(csvContent));
+        link.setAttribute('download', 'Rekap_ASAS1_BahasaInggris_Kelas6.csv');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('File CSV berhasil diunduh!', 'success');
+      }
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById('input-gas-url').value.trim();
+      localStorage.setItem(STORAGE_KEYS.GAS_URL, url);
+      document.getElementById('gas-url-status').classList.remove('hidden');
+      loadAdminDashboardData();
+      showToast('URL Google Apps Script disimpan!', 'success');
+    }
+
+    function copyGasCode() {
+      const code = document.getElementById('gas-code-block').innerText;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = code;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      document.getElementById('copy-gas-btn-text').textContent = 'Tersalin!';
+      showToast('Kode Google Apps Script disalin ke clipboard.', 'success');
+      setTimeout(() => {
+        document.getElementById('copy-gas-btn-text').textContent = 'Salin Kode Apps Script';
+      }, 2500);
+    }
+
+    function changeAdminPin() {
+      const newPin = document.getElementById('input-new-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN baru minimal 4 digit angka.', 'warning');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin);
+      document.getElementById('input-new-pin').value = '';
+      showToast('PIN Panel Guru berhasil diperbarui!', 'success');
+    }
+
+    function toggleStudentScoreSetting() {
+      const checked = document.getElementById('toggle-show-score-student').checked;
+      localStorage.setItem(STORAGE_KEYS.SHOW_SCORE_STUDENT, checked ? 'true' : 'false');
+      showToast(checked ? 'Nilai kini ditampilkan ke siswa setelah selesai.' : 'Nilai disembunyikan dari siswa.', 'info');
+    }
+
+    function resetDeviceExamLock() {
+      localStorage.removeItem(STORAGE_KEYS.SUBMITTED_FLAG);
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      checkDeviceSubmittedStatus();
+      showToast('Kunci ujian perangkat berhasil di-reset. Siswa berikutnya dapat mengerjakan.', 'success');
+    }
+
+    function clearAllLocalResults() {
+      localStorage.removeItem(STORAGE_KEYS.RESULTS_DB);
+      renderAdminRekapTable();
+      showToast('Seluruh data rekap lokal telah dihapus.', 'warning');
+    }
+
+    /**
+     * 12. TOAST HELPER
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-400',
+        error: 'bg-rose-700 text-white border-rose-500'
+      };
+      toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
